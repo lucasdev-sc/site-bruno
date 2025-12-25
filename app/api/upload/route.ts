@@ -10,17 +10,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Nenhum arquivo fornecido" }, { status: 400 })
     }
 
+    console.log(file)
+
     // Upload para Vercel Blob
     const blob = await put(file.name, file, {
       access: "public",
     })
 
-    return NextResponse.json({
-      url: blob.url,
-      filename: file.name,
-      size: file.size,
-      type: file.type,
-    })
+    return NextResponse.json(blob)
   } catch (error) {
     console.error("Erro no upload:", error)
     return NextResponse.json({ error: "Falha no upload" }, { status: 500 })
